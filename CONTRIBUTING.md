@@ -79,7 +79,7 @@ Neither script does anything on a page whose permissions policy blocks gamepads.
 
 - Don't change `key` in `manifest.json`. This public key gives the extension the same ID in every folder. Chrome saves the settings and the USB permissions for that ID, so with another key, everyone has to add their controllers again.
 - Removing a controller doesn't call `USBDevice.forget()`. Because of [Chromium issue 443361683](https://issues.chromium.org/issues/443361683), a controller that is forgotten and then added again fails to open until it is replugged. The comment on `removeController` in `src/worker/devices.js` has the details.
-- The extension sends no Xbox 360 LED packet. In a raw USB test, the F710 sent no input after the LED packet `01 03 06`.
+- The extension sends no Xbox 360 LED packet. The packet only sets the player-number lights, and the Logitech controllers have none.
 - Controllers are added in a setup tab, not in the toolbar panel. Chrome shows its device list only for an extension page in a tab.
 
 ## Test a controller that isn't supported yet

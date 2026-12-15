@@ -117,5 +117,5 @@ export function rumblePacket(strong, weak) {
   return new Uint8Array([0x00, 0x08, 0x00, strong & 0xff, weak & 0xff, 0x00, 0x00, 0x00]);
 }
 
-// There is deliberately no LED packet (01 03 xx). In a raw USB test the F710
-// sent no input reports after 01 03 06, and it has no player-number lights.
+// There is deliberately no LED packet (01 03 xx). It only sets the player-number
+// lights, and the Logitech controllers have none.
