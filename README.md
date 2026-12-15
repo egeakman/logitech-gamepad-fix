@@ -32,17 +32,17 @@ If you try a controller from a "not tested yet" row, open an issue and say wheth
 
 ## Install the extension
 
-The extension isn't on the Chrome Web Store yet. To install it from source:
+The extension isn't on the Chrome Web Store. To install it:
 
-1. Download or clone this repository.
+1. Download the zip from the [latest release](https://github.com/egeakman/logitech-gamepad-fix/releases/latest), and unzip it into a folder you'll keep.
 2. Open `chrome://extensions`, and turn on **Developer mode**.
-3. Click **Load unpacked**, and select the repository folder.
+3. Click **Load unpacked**, and select the folder.
 
 A setup page opens. To add your controller, follow [Add a controller](#add-a-controller).
 
 The extension needs Chrome 121 or later. Other Chromium browsers may work, but nobody has tested them.
 
-Keep the folder, because Chrome runs the extension from it. If you move the folder, click **Load unpacked** again, and select it in its new place. Your controllers and settings stay.
+Chrome runs the extension from the folder you selected. If you move it, click **Load unpacked** again, and select it in its new place. To update, do the same with the new version's folder. Your controllers and settings stay.
 
 ## Add a controller
 
