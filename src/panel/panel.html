@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Logitech Gamepad Fix for Mac</title>
+  <link rel="stylesheet" href="../ui/base.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="top">
+    <span class="light" id="light"></span>
+    <h1>Gamepad Fix</h1>
+    <input type="checkbox" class="switch" id="power" role="switch" aria-label="Extension on" title="Turn the extension on or off">
+  </header>
+
+  <p class="off-note" id="off-note" hidden>The extension is off. Websites don't see your controller, and other apps can use it.</p>
+
+  <main id="pads"></main>
+
+  <div class="add-row" id="add-row" hidden>
+    <button class="button" id="add">Add controller</button>
+  </div>
+
+  <section class="site" id="site" hidden>
+    <div>
+      <p class="site-name" id="site-name"></p>
+      <p class="site-status muted" id="site-status"></p>
+    </div>
+    <input type="checkbox" class="switch" id="site-switch" role="switch" aria-label="Use controllers on this site">
+  </section>
+
+  <p class="platform-note muted" id="platform-note" hidden>On Windows and Linux, these controllers already work in Chrome without this extension.</p>
+
+  <details class="help" id="help">
+    <summary>Something not working?</summary>
+    <ul>
+      <li>Press any button on the controller to wake it. Check that its switch is on X and its receiver is plugged in.</li>
+      <li>Quit apps that use controllers, such as Steam. Then unplug the receiver and plug it back in.</li>
+      <li>If a game still doesn't react, reload its page.</li>
+    </ul>
+    <div class="help-actions">
+      <button class="button" id="copy">Copy diagnostics</button>
+      <span class="muted">Paste it into a bug report.</span>
+    </div>
+    <pre class="log" id="log"></pre>
+  </details>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

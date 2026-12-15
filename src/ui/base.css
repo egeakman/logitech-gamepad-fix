@@ -1,0 +1,166 @@
+/* Shared tokens and components for the toolbar panel and the setup page. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f5f6f8;
+  --tray: #e8ebef;
+  --ink: #1b1f24;
+  --muted: #5f6873;
+  --hair: #d5dae0;
+  --btn-a: #2f9e5b;
+  --btn-b: #de4a4f;
+  --btn-x: #3a74f0;
+  --btn-y: #e9a825;
+  --on-ink: #ffffff;
+  --radius-l: 14px;
+  --radius-s: 8px;
+  font: 13px/1.45 system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1e21;
+    --tray: #272a2e;
+    --ink: #eceef1;
+    --muted: #9ba3ad;
+    --hair: #3a3e44;
+    --on-ink: #1c1e21;
+  }
+}
+
+* { box-sizing: border-box; }
+/* Component rules set display, which would otherwise override the hidden attribute. */
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+
+.muted { color: var(--muted); }
+
+/* ---- buttons ---- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover { background: var(--tray); }
+.button:disabled { opacity: 0.5; cursor: default; }
+.button.primary { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+.button.primary:hover { opacity: 0.88; }
+.button.large { height: 38px; padding: 0 18px; font-size: 14px; }
+
+:focus-visible { outline: 2px solid var(--btn-x); outline-offset: 2px; }
+
+/* ---- switch (a checkbox with role="switch") ---- */
+
+.switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--hair);
+  cursor: pointer;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+.switch:checked { background: var(--btn-a); }
+.switch:checked::after { transform: translateX(14px); }
+/* Animate only once the page has shown its real state (see panel.js). */
+.ready .switch { transition: background 120ms; }
+.ready .switch::after { transition: transform 120ms; }
+
+/* ---- callouts: success, warning and error messages ---- */
+
+.callout {
+  --tone: var(--muted);
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--tone) 50%, var(--bg));
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--tone) 12%, var(--bg));
+  color: var(--ink);
+}
+.callout.ok { --tone: var(--btn-a); }
+.callout.warn { --tone: var(--btn-y); }
+.callout.bad { --tone: var(--btn-b); }
+.callout-icon { flex: none; padding-top: 1px; }
+.callout-icon svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.callout-icon .dot { fill: var(--tone); }
+.callout-title { font-weight: 700; }
+
+/* ---- status light, modeled on the controller's own light ---- */
+
+.light {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--hair);
+}
+.light.ok { background: var(--btn-a); box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-a) 22%, transparent); }
+.light.bad { background: var(--btn-b); }
+.light.wait { background: var(--btn-y); animation: blink 1.4s ease-in-out infinite; }
+
+@keyframes blink { 50% { opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .light.wait { animation: none; }
+  .ready .switch, .ready .switch::after { transition: none; }
+}
+
+/* ---- live controller drawing ---- */
+
+.pad { display: block; width: 100%; height: auto; }
+.pad .body { fill: var(--bg); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.pad .part { fill: var(--bg); stroke: var(--ink); stroke-width: 1.6; }
+.pad .part.on { fill: var(--ink); }
+.pad .trigger-fill { fill: var(--ink); }
+.pad .face { stroke-width: 1.6; }
+.pad .face.a { stroke: var(--btn-a); fill: color-mix(in srgb, var(--btn-a) 18%, var(--bg)); }
+.pad .face.b { stroke: var(--btn-b); fill: color-mix(in srgb, var(--btn-b) 18%, var(--bg)); }
+.pad .face.x { stroke: var(--btn-x); fill: color-mix(in srgb, var(--btn-x) 18%, var(--bg)); }
+.pad .face.y { stroke: var(--btn-y); fill: color-mix(in srgb, var(--btn-y) 18%, var(--bg)); }
+.pad .face.a.on { fill: var(--btn-a); }
+.pad .face.b.on { fill: var(--btn-b); }
+.pad .face.x.on { fill: var(--btn-x); }
+.pad .face.y.on { fill: var(--btn-y); }
+.pad .face-label { font: 700 7px system-ui, sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pad .face.on + .face-label { fill: #ffffff; }
+.pad .stick-ring { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.pad .knob { fill: color-mix(in srgb, var(--ink) 22%, var(--bg)); stroke: var(--ink); stroke-width: 1.6; }
+.pad .knob.on { fill: var(--ink); }
+.pad.idle { opacity: 0.45; }

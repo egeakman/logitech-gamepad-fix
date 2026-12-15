@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Logitech Gamepad Fix for Mac",
+  "short_name": "Gamepad Fix",
+  "version": "1.0.0",
+  "description": "Use a Logitech F310, F510 or F710 (X mode) in Chrome on Mac: games, cloud gaming and any site that supports controllers.",
+  "homepage_url": "https://github.com/egeakman/logitech-gamepad-fix",
+  "minimum_chrome_version": "121",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApfW4hCjsMfpJIMrh8P+fCpxjpBiUtN7tdVHjjiIslnfgYT3yNWSzewugE5q5X2tUQIXfZ/dIFetNUGUZoWn4Jgt0ExT7V5m8d3pEg8wgvbkw7haWzG/4FmFWmBKe+t4bk/pf9E1bNxRydw5Sgq2E5FiWjHSaD4yQc+W9Si92DzrWsNuz9iM30olMvyQGMLfnwE0PO6DtacZTJjrUR9OA77CYGELWKBljHLebF6WNPEK6oqG75h9J1od7hlxVV80/26oueOimJM64Ojd0it2gncOX7P1d8xy/U/6Gp7ohaPlmjfkfX+lLpF9GPt2wdpmIMg2YD/+9Q3qrH6fp8G1JWwIDAQAB",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "src/worker/main.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Logitech Gamepad Fix for Mac",
+    "default_popup": "src/panel/panel.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["<all_urls>"]
+}

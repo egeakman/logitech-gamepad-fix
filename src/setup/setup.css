@@ -1,0 +1,40 @@
+body {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 40px 24px;
+}
+
+body:not(.ready) { visibility: hidden; }
+
+.setup { width: 100%; max-width: 460px; }
+.off h1 { margin-top: 0; }
+
+.tray { padding: 22px 30px 16px; border-radius: 20px; background: var(--tray); }
+
+h1 {
+  margin-top: 28px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lead { margin-top: 10px; font-size: 15px; line-height: 1.5; }
+
+.steps { margin: 18px 0 0; padding-left: 22px; font-size: 14px; }
+.steps li { padding-left: 4px; }
+.steps li + li { margin-top: 6px; }
+.steps li::marker { font-weight: 700; color: var(--muted); }
+
+.actions { display: flex; gap: 10px; margin-top: 22px; }
+
+.setup .callout { margin-top: 16px; font-size: 14px; }
+
+.mine { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--hair); }
+.mine h2 { font-size: 14px; font-weight: 700; }
+.mine ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.mine li { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.mine li .label { min-width: 110px; font-weight: 700; }
+
+.fine { margin-top: 28px; font-size: 12px; line-height: 1.5; }

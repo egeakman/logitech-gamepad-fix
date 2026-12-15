@@ -1,0 +1,21 @@
+{
+  "name": "logitech-gamepad-fix",
+  "private": true,
+  "description": "Chrome extension that makes Logitech F310, F510 and F710 controllers (X mode) work in Chrome on Mac",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "node scripts/package.js",
+    "preview": "node scripts/serve.js",
+    "screenshots": "node scripts/screenshots.js",
+    "probe": "node tools/usb-probe.js"
+  },
+  "devDependencies": {
+    "usb": "^3.3.1"
+  }
+}

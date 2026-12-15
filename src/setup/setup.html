@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Set up your controller</title>
+  <link rel="icon" href="../../icons/icon-32.png">
+  <link rel="stylesheet" href="../ui/base.css">
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <main class="setup" id="on-view">
+    <div class="tray"><div class="pad-holder" id="pad"></div></div>
+
+    <h1>Set up your controller</h1>
+    <p class="lead">Logitech Gamepad Fix lets you use a Logitech F310, F510 or F710 in Chrome on Mac. It works in cloud gaming, in browser games, and on any site that supports controllers.</p>
+
+    <ol class="steps">
+      <li>Slide the switch on your controller to X.</li>
+      <li>Plug its receiver or cable into your Mac, then press any button on the controller to wake it.</li>
+      <li>Click Choose controller, then pick it in Chrome's list. The list opens under the extension's toolbar button, and a controller you added before shows as paired.</li>
+    </ol>
+
+    <div class="actions">
+      <button class="button large" id="done" hidden>Done</button>
+      <button class="button primary large" id="choose">Choose controller</button>
+    </div>
+
+    <div class="callout" id="callout" hidden></div>
+
+    <section class="mine" id="mine" hidden>
+      <h2>Your controllers</h2>
+      <ul id="mine-list"></ul>
+    </section>
+
+    <p class="fine muted">Everything stays on your Mac. Pages on your screen can see that a controller is connected, but only pages that ask for it get its input. You can turn the extension off from its toolbar button at any time.</p>
+  </main>
+
+  <main class="setup off" id="off-view" hidden>
+    <h1>The extension is off</h1>
+    <p class="lead">Turn it on to add or test controllers. While it's off, websites don't see your controller, and other apps can use it.</p>
+    <div class="actions">
+      <button class="button primary large" id="turn-on">Turn on</button>
+    </div>
+  </main>
+
+  <script type="module" src="setup.js"></script>
+</body>
+</html>
